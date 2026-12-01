@@ -32,13 +32,12 @@ place on a steel base plate.
 |-----------------------|--------------------------------------------------|
 | `pcb/carrier/`        | Carrier PCB, KiCad project                       |
 | `pcb/mounting_arm/`   | Mounting arm PCB, KiCad project                  |
-| `3d/corner.scad`      | Corner connector, OpenSCAD source                |
-| `3d/dut_mount.scad`   | DUT mount (PCB holder), OpenSCAD source          |
-| `3d/assembly.scad`    | Complete assembly with an example DUT            |
-| `3d/pcb/*.stl`        | PCB meshes exported from KiCad for the assembly  |
-| `3d/render.sh`        | Exports the PCB meshes and renders `docs/img`    |
-| `3d/*.stl`            | Print-ready exports of the OpenSCAD parts        |
-| `3d/*.step`           | 3D models of the PCBs                            |
+| `3d/corner.sc`        | Corner connector, SolidCraft design              |
+| `3d/dut_mount.sc`     | DUT mount (PCB holder), SolidCraft design        |
+| `3d/assembly.json`    | Complete assembly with an example DUT (script)   |
+| `3d/render.sh`        | Builds `3d/assembly.sc` and renders `docs/img`   |
+| `3d/*.stl`            | Print-ready exports of the SolidCraft parts      |
+| `3d/*.step`           | 3D models of the PCBs, exported from KiCad       |
 | `BOM.csv`             | Bill of materials                                |
 
 ### PCBs
@@ -61,18 +60,15 @@ connectors on the carriers (see `BOM.csv`).
 - **DUT mount**: the STL is already oriented standing on the slit face, so the
   slit prints vertical without supports.
 
-Both parts are parametric. Open the `.scad` file in OpenSCAD and adjust the
-values in the Customizer, or export from the command line:
+Both parts are parametric: open the `.sc` file in SolidCraft and change the
+parameters. Each part has its print face set, so its STL is exported lying on
+it. `3d/assembly.json` builds the complete prober from the two parts and the
+PCB STEP models.
 
-```sh
-openscad -o 3d/corner.stl 3d/corner.scad
-openscad -o 3d/dut_mount.stl -D 'part="print"' 3d/dut_mount.scad
-```
-
-Set `part = "assembly"` to preview a part together with the PCBs.
-`3d/assembly.scad` shows the complete prober. After changing a PCB or a part,
-run `3d/render.sh` (needs `kicad-cli` and `openscad`) to update the PCB meshes
-and the images in this README.
+After changing a part, run `3d/render.sh` (needs `solidcraft-cli`) to export
+the STLs, rebuild `3d/assembly.sc` and render the images in this README. After
+changing a PCB, run `3d/render.sh --pcb` (also needs `kicad-cli`) to re-export
+the STEP models first.
 
 ### Assembly
 
@@ -82,7 +78,9 @@ and the images in this README.
 2. **Magnets**: glue a 6x2 mm neodymium magnet into the pocket on the bottom of
    each corner (CA glue or epoxy). Check the polarity is the same on all four.
    Do not melt them in: neodymium magnets lose strength above ~80 °C. To embed
-   them instead, set `magnet_cover = 0.6` and insert them during a print pause.
+   them instead, suppress the `Magnet pocket` feature of `3d/corner.sc`,
+   unsuppress `Magnet pocket closed` (floor thickness `magnet_cover`) and
+   insert them during a print pause.
 3. **Frame**: lay the carrier ends into the corner pockets and fix each with
    two M3x8 button head screws.
 4. **Mounting arms**: screw the arms under the carriers.

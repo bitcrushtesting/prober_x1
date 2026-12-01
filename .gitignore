@@ -30,3 +30,6 @@ fp-info-cache
 *.xml
 *.csv
 
+
+# Built by 3d/render.sh from 3d/assembly.json
+3d/assembly.sc

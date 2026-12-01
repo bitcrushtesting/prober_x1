@@ -1,0 +1,1125 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pcb_length",
+    "expression": "130 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pcb_width",
+    "expression": "40 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pcb_thickness",
+    "expression": "1.6 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pcb_clearance",
+    "expression": "0.2 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "corner_height",
+    "expression": "40 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hole_inset",
+    "expression": "7.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "carrier_hole_y",
+    "expression": "28 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "arm_thickness",
+    "expression": "1.6 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "insert_length",
+    "expression": "4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dut_edge",
+    "expression": "9 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "arm_hole_x",
+    "expression": "77.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dut_x",
+    "expression": "80 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dut_y",
+    "expression": "60 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dut_thickness",
+    "expression": "1.6 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "W",
+    "expression": "pcb_width + pcb_clearance"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "S",
+    "expression": "2*W + pcb_length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Z",
+    "expression": "corner_height - pcb_thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Za",
+    "expression": "Z - arm_thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hx",
+    "expression": "W + arm_hole_x"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_y",
+    "expression": "S/2 - dut_y/2 - dut_edge - carrier_hole_y"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_x",
+    "expression": "S/2 - dut_x/2 - dut_edge - carrier_hole_y"
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "corner.sc",
+    "name": "Corner",
+    "reuse": false,
+    "matrix": [
+     1,
+     0,
+     0,
+     "0 mm",
+     0,
+     1,
+     0,
+     "0 mm",
+     0,
+     0,
+     1,
+     "0 mm"
+    ]
+   }
+  },
+  {
+   "command": "file.insert_step",
+   "params": {
+    "path": "carrier.step",
+    "name": "Carrier 1",
+    "matrix": [
+     1,
+     0,
+     0,
+     "W - 90 mm",
+     0,
+     1,
+     0,
+     "100 mm",
+     0,
+     0,
+     1,
+     "Z"
+    ]
+   }
+  },
+  {
+   "command": "file.insert_step",
+   "params": {
+    "path": "mounting_arm.step",
+    "name": "Arm 1",
+    "matrix": [
+     0,
+     1,
+     0,
+     "hx + 90 mm",
+     -1,
+     0,
+     0,
+     "carrier_hole_y + slot_y + 100 mm",
+     0,
+     0,
+     1,
+     "Za"
+    ]
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "dut_mount.sc",
+    "name": "DUT Mount",
+    "reuse": false,
+    "matrix": [
+     0,
+     1,
+     0,
+     "hx",
+     -1,
+     0,
+     0,
+     "carrier_hole_y + slot_y",
+     0,
+     0,
+     1,
+     "Za - insert_length"
+    ]
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "corner.sc",
+    "name": "Corner",
+    "reuse": true,
+    "matrix": [
+     0,
+     -1,
+     0,
+     "S - (0 mm)",
+     1,
+     0,
+     0,
+     "0 mm",
+     0,
+     0,
+     1,
+     "0 mm"
+    ]
+   }
+  },
+  {
+   "command": "file.insert_step",
+   "params": {
+    "path": "carrier.step",
+    "name": "Carrier 2",
+    "matrix": [
+     0,
+     -1,
+     0,
+     "S - (100 mm)",
+     1,
+     0,
+     0,
+     "W - 90 mm",
+     0,
+     0,
+     1,
+     "Z"
+    ]
+   }
+  },
+  {
+   "command": "file.insert_step",
+   "params": {
+    "path": "mounting_arm.step",
+    "name": "Arm 2",
+    "matrix": [
+     1,
+     0,
+     0,
+     "S - (carrier_hole_y + slot_x + 100 mm)",
+     0,
+     1,
+     0,
+     "hx + 90 mm",
+     0,
+     0,
+     1,
+     "Za"
+    ]
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "dut_mount.sc",
+    "name": "DUT Mount",
+    "reuse": true,
+    "matrix": [
+     1,
+     0,
+     0,
+     "S - (carrier_hole_y + slot_x)",
+     0,
+     1,
+     0,
+     "hx",
+     0,
+     0,
+     1,
+     "Za - insert_length"
+    ]
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "corner.sc",
+    "name": "Corner",
+    "reuse": true,
+    "matrix": [
+     -1,
+     0,
+     0,
+     "S - (0 mm)",
+     0,
+     -1,
+     0,
+     "S - (0 mm)",
+     0,
+     0,
+     1,
+     "0 mm"
+    ]
+   }
+  },
+  {
+   "command": "file.insert_step",
+   "params": {
+    "path": "carrier.step",
+    "name": "Carrier 3",
+    "matrix": [
+     -1,
+     0,
+     0,
+     "S - (W - 90 mm)",
+     0,
+     -1,
+     0,
+     "S - (100 mm)",
+     0,
+     0,
+     1,
+     "Z"
+    ]
+   }
+  },
+  {
+   "command": "file.insert_step",
+   "params": {
+    "path": "mounting_arm.step",
+    "name": "Arm 3",
+    "matrix": [
+     0,
+     -1,
+     0,
+     "S - (hx + 90 mm)",
+     1,
+     0,
+     0,
+     "S - (carrier_hole_y + slot_y + 100 mm)",
+     0,
+     0,
+     1,
+     "Za"
+    ]
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "dut_mount.sc",
+    "name": "DUT Mount",
+    "reuse": true,
+    "matrix": [
+     0,
+     -1,
+     0,
+     "S - (hx)",
+     1,
+     0,
+     0,
+     "S - (carrier_hole_y + slot_y)",
+     0,
+     0,
+     1,
+     "Za - insert_length"
+    ]
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "corner.sc",
+    "name": "Corner",
+    "reuse": true,
+    "matrix": [
+     0,
+     1,
+     0,
+     "0 mm",
+     -1,
+     0,
+     0,
+     "S - (0 mm)",
+     0,
+     0,
+     1,
+     "0 mm"
+    ]
+   }
+  },
+  {
+   "command": "file.insert_step",
+   "params": {
+    "path": "carrier.step",
+    "name": "Carrier 4",
+    "matrix": [
+     0,
+     1,
+     0,
+     "100 mm",
+     -1,
+     0,
+     0,
+     "S - (W - 90 mm)",
+     0,
+     0,
+     1,
+     "Z"
+    ]
+   }
+  },
+  {
+   "command": "file.insert_step",
+   "params": {
+    "path": "mounting_arm.step",
+    "name": "Arm 4",
+    "matrix": [
+     -1,
+     0,
+     0,
+     "carrier_hole_y + slot_x + 100 mm",
+     0,
+     -1,
+     0,
+     "S - (hx + 90 mm)",
+     0,
+     0,
+     1,
+     "Za"
+    ]
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "dut_mount.sc",
+    "name": "DUT Mount",
+    "reuse": true,
+    "matrix": [
+     -1,
+     0,
+     0,
+     "carrier_hole_y + slot_x",
+     0,
+     -1,
+     0,
+     "S - (hx)",
+     0,
+     0,
+     1,
+     "Za - insert_length"
+    ]
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "components": [
+     "Corner",
+     "DUT Mount"
+    ],
+    "color": "#f28c28"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "5.7 mm",
+    "height": "1.6 mm",
+    "base": [
+     "W + hole_inset",
+     "hole_inset",
+     "corner_height"
+    ],
+    "operation": "new",
+    "body_name": "Button screw 1",
+    "name": "Button screw 1 head"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3 mm",
+    "height": "8 mm",
+    "base": [
+     "W + hole_inset",
+     "hole_inset",
+     "corner_height - 8 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Button screw 1"
+    ],
+    "name": "Button screw 1 shank"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "5.7 mm",
+    "height": "1.6 mm",
+    "base": [
+     "W + hole_inset",
+     "pcb_width - hole_inset",
+     "corner_height"
+    ],
+    "operation": "new",
+    "body_name": "Button screw 2",
+    "name": "Button screw 2 head"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3 mm",
+    "height": "8 mm",
+    "base": [
+     "W + hole_inset",
+     "pcb_width - hole_inset",
+     "corner_height - 8 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Button screw 2"
+    ],
+    "name": "Button screw 2 shank"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "5.7 mm",
+    "height": "1.6 mm",
+    "base": [
+     "hole_inset",
+     "W + hole_inset",
+     "corner_height"
+    ],
+    "operation": "new",
+    "body_name": "Button screw 3",
+    "name": "Button screw 3 head"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3 mm",
+    "height": "8 mm",
+    "base": [
+     "hole_inset",
+     "W + hole_inset",
+     "corner_height - 8 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Button screw 3"
+    ],
+    "name": "Button screw 3 shank"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "5.7 mm",
+    "height": "1.6 mm",
+    "base": [
+     "pcb_width - hole_inset",
+     "W + hole_inset",
+     "corner_height"
+    ],
+    "operation": "new",
+    "body_name": "Button screw 4",
+    "name": "Button screw 4 head"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3 mm",
+    "height": "8 mm",
+    "base": [
+     "pcb_width - hole_inset",
+     "W + hole_inset",
+     "corner_height - 8 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Button screw 4"
+    ],
+    "name": "Button screw 4 shank"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "10 mm",
+    "height": "3 mm",
+    "base": [
+     "hx",
+     "carrier_hole_y",
+     "corner_height"
+    ],
+    "operation": "new",
+    "body_name": "Arm screw",
+    "name": "Arm screw knob"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "6 mm",
+    "height": "2 mm",
+    "base": [
+     "hx",
+     "carrier_hole_y",
+     "corner_height + 3 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Arm screw"
+    ],
+    "name": "Arm screw cap"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3 mm",
+    "height": "16 mm",
+    "base": [
+     "hx",
+     "carrier_hole_y",
+     "corner_height - 16 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Arm screw"
+    ],
+    "name": "Arm screw shank"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "Za - 2.4 mm",
+    "name": "Nut sketch"
+   }
+  },
+  {
+   "command": "sketch.polygon.inscribed",
+   "params": {
+    "center": [
+     117.7,
+     28
+    ],
+    "radius": 3.2,
+    "sides": 6
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "2.4 mm",
+    "operation": "new",
+    "body_name": "Nut",
+    "name": "Nut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "8 mm",
+    "height": "0.6 mm",
+    "base": [
+     "hx",
+     "carrier_hole_y",
+     "Za - 0.6 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Nut"
+    ],
+    "name": "Nut flange"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Button screw 1",
+     "Button screw 2",
+     "Button screw 3",
+     "Button screw 4",
+     "Arm screw",
+     "Nut"
+    ],
+    "color": "#b8b8b8",
+    "pbr": {
+     "metallic": 1,
+     "roughness": 0.35,
+     "dielectric_ior": 1.5
+    }
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "bodies": [
+     "Button screw 1",
+     "Button screw 2",
+     "Button screw 3",
+     "Button screw 4",
+     "Arm screw",
+     "Nut"
+    ],
+    "axis": {
+     "origin": [
+      "S/2",
+      "S/2",
+      "0 mm"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "count": 4,
+    "name": "Frame hardware"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "10 mm",
+    "height": "3 mm",
+    "base": [
+     "hx",
+     "carrier_hole_y + slot_y",
+     "Z"
+    ],
+    "operation": "new",
+    "body_name": "Mount screw 1",
+    "name": "Mount screw 1 knob"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "6 mm",
+    "height": "2 mm",
+    "base": [
+     "hx",
+     "carrier_hole_y + slot_y",
+     "Z + 3 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Mount screw 1"
+    ],
+    "name": "Mount screw 1 cap"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3 mm",
+    "height": "8 mm",
+    "base": [
+     "hx",
+     "carrier_hole_y + slot_y",
+     "Z - 8 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Mount screw 1"
+    ],
+    "name": "Mount screw 1 shank"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Mount screw 1"
+    ],
+    "color": "#b8b8b8",
+    "pbr": {
+     "metallic": 1,
+     "roughness": 0.35,
+     "dielectric_ior": 1.5
+    }
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "bodies": [
+     "Mount screw 1"
+    ],
+    "axis": {
+     "origin": [
+      "S/2",
+      "S/2",
+      "0 mm"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "count": 2,
+    "name": "Mount screw 1 opposite"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "10 mm",
+    "height": "3 mm",
+    "base": [
+     "S - (carrier_hole_y + slot_x)",
+     "hx",
+     "Z"
+    ],
+    "operation": "new",
+    "body_name": "Mount screw 2",
+    "name": "Mount screw 2 knob"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "6 mm",
+    "height": "2 mm",
+    "base": [
+     "S - (carrier_hole_y + slot_x)",
+     "hx",
+     "Z + 3 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Mount screw 2"
+    ],
+    "name": "Mount screw 2 cap"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3 mm",
+    "height": "8 mm",
+    "base": [
+     "S - (carrier_hole_y + slot_x)",
+     "hx",
+     "Z - 8 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "Mount screw 2"
+    ],
+    "name": "Mount screw 2 shank"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Mount screw 2"
+    ],
+    "color": "#b8b8b8",
+    "pbr": {
+     "metallic": 1,
+     "roughness": 0.35,
+     "dielectric_ior": 1.5
+    }
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "bodies": [
+     "Mount screw 2"
+    ],
+    "axis": {
+     "origin": [
+      "S/2",
+      "S/2",
+      "0 mm"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "count": 2,
+    "name": "Mount screw 2 opposite"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "dut_x",
+    "width": "dut_y",
+    "height": "dut_thickness",
+    "corner": [
+     "S/2 - dut_x/2",
+     "S/2 - dut_y/2",
+     "Z"
+    ],
+    "operation": "new",
+    "body_name": "DUT",
+    "name": "DUT"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "18 mm",
+    "width": "14 mm",
+    "height": "2 mm",
+    "corner": [
+     "S/2 - dut_x/2 + 30 mm",
+     "S/2 - dut_y/2 + 22 mm",
+     "Z + dut_thickness"
+    ],
+    "operation": "new",
+    "body_name": "Part 1",
+    "name": "Part 1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "8 mm",
+    "width": "5 mm",
+    "height": "1.2 mm",
+    "corner": [
+     "S/2 - dut_x/2 + 12 mm",
+     "S/2 - dut_y/2 + 40 mm",
+     "Z + dut_thickness"
+    ],
+    "operation": "new",
+    "body_name": "Part 2",
+    "name": "Part 2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "10 mm",
+    "width": "10 mm",
+    "height": "1.5 mm",
+    "corner": [
+     "S/2 - dut_x/2 + 58 mm",
+     "S/2 - dut_y/2 + 16 mm",
+     "Z + dut_thickness"
+    ],
+    "operation": "new",
+    "body_name": "Part 3",
+    "name": "Part 3"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "DUT"
+    ],
+    "color": "#3b4cc0"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Part 1",
+     "Part 2",
+     "Part 3"
+    ],
+    "color": "#303030"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 mm",
+    "height": "0.05 mm",
+    "base": [
+     "S/2 - dut_x/2 + 12 mm",
+     "S/2 - dut_y/2 + 12 mm",
+     "Z + dut_thickness"
+    ],
+    "operation": "new",
+    "body_name": "Pad top",
+    "name": "Pad top"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Pad top"
+    ],
+    "color": "#d4a017"
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "bodies": [
+     "Pad top"
+    ],
+    "dir1": [
+     1,
+     0,
+     0
+    ],
+    "count1": 6,
+    "spacing1": "11 mm",
+    "dir2": [
+     0,
+     1,
+     0
+    ],
+    "count2": 4,
+    "spacing2": "12 mm",
+    "name": "Pads top"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2 mm",
+    "height": "0.05 mm",
+    "base": [
+     "S/2 - dut_x/2 + 12 mm",
+     "S/2 - dut_y/2 + 12 mm",
+     "Z - 0.05 mm"
+    ],
+    "operation": "new",
+    "body_name": "Pad bottom",
+    "name": "Pad bottom"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Pad bottom"
+    ],
+    "color": "#d4a017"
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "bodies": [
+     "Pad bottom"
+    ],
+    "dir1": [
+     1,
+     0,
+     0
+    ],
+    "count1": 6,
+    "spacing1": "11 mm",
+    "dir2": [
+     0,
+     1,
+     0
+    ],
+    "count2": 4,
+    "spacing2": "12 mm",
+    "name": "Pads bottom"
+   }
+  }
+ ]
+}
